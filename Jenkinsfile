@@ -23,7 +23,7 @@ pipeline {
         }
         stage('Push Image') {
             steps {
-                sh 'docker push adomicarts/nodeapp-cuban:${BUILD_NUMBER}'
+                sh 'docker push sandanuwan99/nodeapp-cuban:${BUILD_NUMBER}'
             }
         }
     }
