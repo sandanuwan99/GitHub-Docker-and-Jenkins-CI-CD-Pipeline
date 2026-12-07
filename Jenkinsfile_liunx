@@ -1,31 +1,29 @@
 pipeline {
     agent any
-    
+
     stages {
         stage('SCM Checkout') {
             steps {
                 retry(3) {
-                    git branch: 'main', url: 'https://github.com/HGSChandeepa/test-node'
+                    git branch: 'main', url: 'https://github.com/sandanuwan99/GitHub-Docker-and-Jenkins-CI-CD-Pipeline'
                 }
             }
         }
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t adomicarts/nodeapp-cuban:${BUILD_NUMBER} .'
+                sh 'docker build -t sandanuwan99/nodeapp-cuban:${BUILD_NUMBER} .'
             }
         }
         stage('Login to Docker Hub') {
             steps {
-                withCredentials([string(credentialsId: 'samin-docker', variable: 'samindocker')]) {
-                    script {  
-                        sh "docker login -u adomicarts -p '${samindocker}'"
-                    }
+                withCredentials([string(credentialsId: 'sandanuwan99', variable: 'samindocker')]) {
+                    sh 'echo $samindocker | docker login -u sandanuwan99 --password-stdin'
                 }
             }
         }
         stage('Push Image') {
             steps {
-                sh "docker push adomicarts/nodeapp-cuban:${BUILD_NUMBER}"
+                sh 'docker push sandanuwan99/nodeapp-cuban:${BUILD_NUMBER}'
             }
         }
     }
