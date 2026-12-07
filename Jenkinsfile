@@ -11,13 +11,13 @@ pipeline {
         }
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t adomicarts/nodeapp-cuban:${BUILD_NUMBER} .'
+                sh 'docker build -t sandanuwan99/nodeapp-cuban:${BUILD_NUMBER} .'
             }
         }
         stage('Login to Docker Hub') {
             steps {
                 withCredentials([string(credentialsId: 'sandanuwan99', variable: 'samindocker')]) {
-                    sh 'echo $samindocker | docker login -u adomicarts --password-stdin'
+                    sh 'echo $samindocker | docker login -u sandanuwan99 --password-stdin'
                 }
             }
         }
