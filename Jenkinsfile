@@ -1,7 +1,7 @@
 pipeline {
-    agent any 
-    
-    stages { 
+    agent any
+
+    stages {
         stage('SCM Checkout') {
             steps {
                 retry(3) {
@@ -10,28 +10,26 @@ pipeline {
             }
         }
         stage('Build Docker Image') {
-            steps {  
-                bat 'docker build -t adomicarts/nodeapp-cuban:%BUILD_NUMBER% .'
+            steps {
+                sh 'docker build -t adomicarts/nodeapp-cuban:${BUILD_NUMBER} .'
             }
         }
         stage('Login to Docker Hub') {
             steps {
                 withCredentials([string(credentialsId: 'sandanuwan99', variable: 'samindocker')]) {
-                    script {
-                        bat "docker login -u adomicarts -p %samindocker%"
-                    }
+                    sh 'echo $samindocker | docker login -u adomicarts --password-stdin'
                 }
             }
         }
         stage('Push Image') {
             steps {
-                bat 'docker push adomicarts/nodeapp-cuban:%BUILD_NUMBER%'
+                sh 'docker push adomicarts/nodeapp-cuban:${BUILD_NUMBER}'
             }
         }
     }
     post {
         always {
-            bat 'docker logout'
+            sh 'docker logout'
         }
     }
 }
